@@ -1,0 +1,28 @@
+name: Check Flake
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: # allows manual triggering
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    name: Check Flake
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: nixbuild/nix-quick-install-action@v36
+        with:
+          nix_conf: |
+            accept-flake-config = true
+
+      - name: Check
+        run: |
+          nix flake check -L
