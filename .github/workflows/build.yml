@@ -32,3 +32,10 @@ jobs:
       - name: Build
         run: |
           nix build -L
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: reboot-to-windows-efi
+          path: result/reboot-to-windows.efi
+          if-no-files-found: error
