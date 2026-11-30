@@ -2,9 +2,13 @@ queue_rules:
   - name: default
     merge_method: rebase
     queue_conditions:
+      - base=main
+      - label=dependencies
       - check-success=Check Flake
+      - check-success=Build
     merge_conditions:
       - check-success=Check Flake
+      - check-success=Build
     batch_size:
       min: 1
       max: 8
