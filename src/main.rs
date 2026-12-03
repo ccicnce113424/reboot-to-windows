@@ -81,7 +81,7 @@ fn find_windows_boot_option() -> Option<u16> {
 
 #[entry]
 fn main() -> Status {
-    uefi::helpers::init().expect("failed to initialize uefi helpers");
+    let _ = uefi::helpers::init();
 
     uefi::println!("reboot-to-windows: looking for a \"{WINDOWS_BOOT_MANAGER}\" entry...");
 
@@ -100,7 +100,10 @@ fn main() -> Status {
         attributes,
         &target.to_le_bytes(),
     ) {
-        uefi::println!("reboot-to-windows: failed to write BootNext: {err:?}");
+        uefi::println!(
+            "reboot-to-windows: failed to write BootNext: {:#x}",
+            err.status().0
+        );
         return Status::DEVICE_ERROR;
     }
 

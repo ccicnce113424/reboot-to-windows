@@ -2,7 +2,7 @@
 let
   # rust-analyzer needs a toolchain that ships the UEFI target's core/alloc
   # plus rust-src, so no manual `rustup target add` / sysroot hacking is needed.
-  rustToolchain = pkgs.rust-bin.stable.latest.default.override {
+  rustToolchain = pkgs.rust-bin.nightly.latest.default.override {
     targets = [ "x86_64-unknown-uefi" ];
     extensions = [
       "rust-src"

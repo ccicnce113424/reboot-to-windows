@@ -6,10 +6,13 @@
 }:
 
 let
-  # Nightly ships a precompiled rust-std for x86_64-unknown-uefi, so no
-  # `-Z build-std` is needed.
+  # `panic = "immediate-abort"` requires rebuilding core, so rust-src and
+  # `-Z build-std` are needed despite the precompiled UEFI rust-std.
   rustToolchain = rust-bin.nightly.latest.default.override {
     targets = [ "x86_64-unknown-uefi" ];
+    extensions = [
+      "rust-src"
+    ];
   };
   uefiTarget = "x86_64-unknown-uefi";
 in
@@ -30,6 +33,13 @@ stdenv.mkDerivation {
 
   strictDeps = true;
   __structuredAttrs = true;
+
+  postPatch = ''
+    for crate in ${rustToolchain}/lib/rustlib/src/rust/library/vendor/*; do
+      name=$(basename "$crate")
+      [ -e "$cargoDepsCopy/$name" ] || ln -s "$crate" "$cargoDepsCopy/$name"
+    done
+  '';
 
   buildPhase = ''
     runHook preBuild
